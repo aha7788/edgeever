@@ -82,7 +82,7 @@ import {
   posterPrimitiveFromObject,
   platformFor,
 } from "@/lib/poster-design/templates";
-import { canRestorePosterDraft, classifyPosterUpdate, posterMemoContent, renderBoundedPosterPreview, savePosterMemo } from "@/lib/poster-save";
+import { canRestorePosterDraft, classifyPosterUpdate, posterMemoContent, savePosterMemo } from "@/lib/poster-save";
 import { posterImageReplacementTarget, replacePosterImage } from "@/lib/poster-image-replacement";
 import { copyImageBlobToClipboard } from "@/lib/clipboard";
 import { compressImageForUpload } from "@/lib/image-compression";
@@ -1028,9 +1028,7 @@ export default function PosterEditorPane({
         const preview =
           artwork(data.document) !== loadedArt.current ||
           !data.document.previewResourceId
-            ? await renderBoundedPosterPreview(data.document, (scale) =>
-                renderPosterBlob(data.document, readResource, "png", false, scale),
-              )
+            ? await renderPosterBlob(data.document, readResource, "png", true)
             : undefined;
         const saveBase = currentMemo.current;
         const result = await savePosterMemo(
